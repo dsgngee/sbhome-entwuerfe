@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>sbhome · Entwurf I · Formular im Kopf (nach ReformasBCN)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#13223b;--navy-d:#0f1d33;--deep:#0a1527;--navy-l:#1c2f4f;
+  --or:#d4632a;--or-d:#b8531f;--or-l:#fbeee6;
+  --grey:#f5f2ed;--line:#e6e1d9;--ink:#13223b;--muted:#5a6476;--soft:#8a93a3;
+  --fb:'Onest',system-ui,sans-serif;
+  --pad:72px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#2a2a2a;color:var(--ink);font-family:var(--fb);font-size:16px;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0}
+.page{max-width:1280px;margin:0 auto;background:#fff;overflow:hidden}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- Bausteine */
+.sec{padding:104px var(--pad)}
+.sec.grey{background:var(--grey)}
+.eye{display:flex;align-items:center;gap:12px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+.eye::before{content:"";width:28px;height:1.5px;background:var(--or)}
+.h2{font-size:42px;line-height:1.1;font-weight:700;letter-spacing:-.025em;margin-top:16px;max-width:15em}
+.h2 em{font-style:normal;color:var(--or)}
+.lead{font-size:16.5px;line-height:1.65;color:var(--muted);margin-top:18px;max-width:36em}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;margin-bottom:52px}
+.head .lead{margin-top:0;max-width:30em}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap;border:1.5px solid transparent}
+.btn .ic{width:18px;height:18px;stroke-width:1.8}
+.btn.or{background:var(--or);color:#fff}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.line{border-color:rgba(255,255,255,.4);color:#fff}
+.btn.white{background:#fff;color:var(--navy)}
+.more{display:inline-flex;align-items:center;gap:8px;color:var(--or);font-weight:600;font-size:14.5px;white-space:nowrap}
+.more .ic{width:16px;height:16px;stroke-width:2}
+
+/* ---------- Kopf */
+.top{background:var(--deep);color:#b9c3d4;font-size:13px;display:flex;align-items:center;gap:28px;padding:0 var(--pad);height:40px}
+.top span{display:flex;align-items:center;gap:8px}
+.top .ic{width:15px;height:15px;color:var(--or)}
+.top .sp{flex:1}
+.nav{display:flex;align-items:center;gap:34px;padding:0 var(--pad);height:88px;border-bottom:1px solid var(--line);background:#fff}
+.logo{display:flex;align-items:center;gap:11px}
+.logo .mk{width:40px;height:40px;border-radius:11px;background:var(--navy);display:grid;place-items:center}
+.logo .mk svg{width:24px;height:24px;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.logo .wm{display:flex;flex-direction:column;line-height:1}
+.logo .wm b{font-size:25px;font-weight:800;letter-spacing:-.045em}
+.logo .wm b i{font-style:normal;font-weight:500;color:var(--or)}
+.logo .wm small{font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--soft);margin-top:5px;font-weight:500}
+.menu{display:flex;gap:30px;font-size:15px;font-weight:500;margin-left:14px}
+.menu span{display:flex;align-items:center;gap:5px}
+.menu .ic{width:14px;height:14px;stroke-width:2}
+.nav .sp{flex:1}
+.call{display:flex;align-items:center;gap:12px}
+.call .rd{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center}
+.call .rd .ic{width:19px;height:19px}
+.call small{display:block;font-size:12px;color:var(--soft)}
+.call b{white-space:nowrap;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.nav .btn{height:48px;padding:0 22px}
+
+/* ---------- Hero */
+.hero{position:relative;background:radial-gradient(900px 500px at 20% 0%,#1b3156 0%,rgba(27,49,86,0) 70%),linear-gradient(180deg,var(--navy) 0%,var(--navy-d) 100%);color:#fff;padding:76px var(--pad) 156px;display:grid;grid-template-columns:1fr 468px;gap:72px;align-items:start;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 85%);mask-image:linear-gradient(180deg,#000 0%,transparent 85%)}
+.sky{position:absolute;left:0;right:0;bottom:0;width:100%;height:220px}
+.sky .b1{fill:#ffffff;opacity:.045}
+.sky .b2{fill:#ffffff;opacity:.075}
+.sky .w{fill:#f2b48f;opacity:.16}
+.hero>*:not(.sky){position:relative}
+.hero .eye{color:#f0a27a}
+.hero .eye::before{background:var(--or)}
+.h1{font-size:60px;line-height:1.04;font-weight:700;letter-spacing:-.035em;margin:22px 0 26px}
+.h1 em{font-style:normal;color:#ef8a55}
+.hero .lead{color:#c3ccda;font-size:17.5px;margin:0;max-width:32em}
+.checks{list-style:none;padding:0;margin:28px 0 36px;display:grid;grid-template-columns:auto auto;justify-content:start;gap:12px 32px;font-size:15px;font-weight:500;color:#e8edf4}
+.checks li{display:flex;align-items:center;gap:10px}
+.checks .ic{width:20px;height:20px;padding:3px;border-radius:50%;background:rgba(212,99,42,.22);color:#f29a6b;stroke-width:2.4}
+.ctas{display:flex;gap:12px}
+.proof{display:flex;align-items:center;gap:16px;margin-top:40px;padding-top:28px;border-top:1px solid rgba(255,255,255,.1);font-size:14px;color:#aeb9ca}
+.proof .av{display:flex}
+.proof .av span{width:38px;height:38px;border-radius:50%;overflow:hidden;border:2px solid var(--navy);margin-left:-10px}
+.proof .av span:first-child{margin-left:0}
+.proof b{color:#fff;font-weight:600}
+.proof .st{color:#f5b301;letter-spacing:2px;font-size:14px}
+
+/* Formular */
+.form{background:#fff;color:var(--ink);border-radius:18px;padding:34px 34px 28px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}
+.form .t{grid-column:span 2;margin-bottom:4px}
+.form h2{font-size:25px;font-weight:700;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.form h2 span{font-size:12px;font-weight:600;letter-spacing:0;background:var(--or-l);color:var(--or-d);padding:5px 9px;border-radius:999px}
+.form .t p{font-size:14px;color:var(--muted);margin-top:6px}
+.form label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:600}
+.form label>span{display:block}
+.form label small{font-weight:400;color:var(--soft);font-size:13px}
+.form label i{font-style:normal;color:var(--or)}
+.form .full{grid-column:span 2}
+.form input,.form select,.form textarea{font:inherit;font-size:14.5px;font-weight:400;color:var(--ink);border:1px solid #dcd6cd;background:#faf8f5;border-radius:10px;height:46px;padding:0 14px;width:100%;outline:none}
+.form ::placeholder{color:#9aa1ad}
+.form select{color:#7d8593;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313223b' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:16px}
+.form textarea{height:84px;padding:12px 14px;resize:none;line-height:1.5}
+.form .chk{grid-column:span 2;flex-direction:row;align-items:center;gap:10px;font-size:13px;color:var(--muted);font-weight:400}
+.form .chk .box{width:18px;height:18px;border:1.5px solid #c9c2b7;border-radius:5px;flex:none;background:#fff}
+.form .chk u{color:var(--or-d);text-decoration-color:rgba(184,83,31,.4);text-underline-offset:2px}
+.form button{grid-column:span 2;font:inherit;font-weight:600;font-size:15.5px;height:54px;border:0;border-radius:999px;background:var(--or);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
+.form button .ic{width:18px;height:18px;stroke-width:2}
+.form .note{grid-column:span 2;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.5}
+.form .note b{color:var(--ink);font-weight:600}
+
+/* Garantien */
+.gar{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:0 var(--pad);margin-top:-72px}
+.gar>div{background:#fff;border-radius:16px;padding:24px 22px;display:flex;gap:16px;align-items:flex-start;box-shadow:0 18px 40px -18px rgba(15,29,51,.28),0 0 0 1px rgba(15,29,51,.04)}
+.gar .ib{width:48px;height:48px;border-radius:13px;background:var(--or-l);color:var(--or);display:grid;place-items:center;flex:none}
+.gar b{display:block;font-size:16px;font-weight:600;margin:3px 0 5px}
+.gar span{font-size:13.5px;color:var(--muted);line-height:1.45}
+
+/* ---------- Servicios */
+#servicios{padding-top:112px}
+.sv{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.sv article{border:1px solid var(--line);border-radius:16px;padding:28px 26px 26px;display:flex;flex-direction:column;background:#fff;box-shadow:0 1px 0 rgba(15,29,51,.03)}
+.sv .ib{width:52px;height:52px;border-radius:14px;background:var(--grey);color:var(--or);display:grid;place-items:center;margin-bottom:22px}
+.sv .ib .ic{width:25px;height:25px}
+.sv small{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.sv h3{font-size:19px;font-weight:600;letter-spacing:-.015em;line-height:1.25;margin:6px 0 10px}
+.sv p{font-size:14.5px;line-height:1.55;color:var(--muted);margin-bottom:22px}
+.sv .more{margin-top:auto;font-size:14px}
+.sv article.hl{background:var(--navy);border-color:var(--navy);color:#fff}
+.sv article.hl .ib{background:rgba(255,255,255,.08);color:#f29a6b}
+.sv article.hl p{color:#b9c3d4}
+.sv article.hl small{color:#8f9bb0}
+.sv article.hl .more{color:#f29a6b}
+
+/* ---------- Por qué */
+.why{display:grid;grid-template-columns:1fr 1.3fr;gap:80px;align-items:start}
+.why .lead{margin-bottom:30px}
+.stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:40px;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats b{display:block;font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.stats b em{font-style:normal;color:var(--or)}
+.stats span{font-size:13px;color:var(--muted);margin-top:6px;display:block}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0 34px}
+.team>div{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.team .ph{width:64px;height:64px;box-shadow:0 0 0 3px #fff;border-radius:50%;overflow:hidden;flex:none}
+.team b{display:block;font-size:14px;font-weight:600}
+.team span{font-size:12.5px;color:var(--muted)}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:52px 40px;align-self:center}
+.feat>div{display:flex;gap:18px}
+.feat .ib{width:48px;height:48px;border-radius:50%;background:#fff;color:var(--or);display:grid;place-items:center;flex:none;box-shadow:0 0 0 1px var(--line)}
+.feat b{display:block;font-size:17px;font-weight:600;margin:2px 0 8px;letter-spacing:-.01em}
+.feat p{font-size:14.5px;color:var(--muted);line-height:1.6}
+
+/* ---------- Proceso */
+.proc{background:var(--navy-d);color:#fff;position:relative}
+.proc::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 400px at 90% 0%,rgba(212,99,42,.12),transparent 70%)}
+.proc>*{position:relative}
+.proc .eye{color:#f0a27a}
+.proc .lead{color:#aeb9ca}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:28px}
+.steps>div{border-top:1px solid rgba(255,255,255,.14);padding-top:28px;position:relative;display:flex;flex-direction:column;align-items:flex-start}
+.steps>div::before{content:"";position:absolute;left:0;top:-1px;width:44px;height:2px;background:var(--or)}
+.steps .n{font-size:68px;font-weight:700;line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.4px #e07a45;display:block;margin-bottom:26px}
+.steps b{display:block;font-size:18px;font-weight:600;margin-bottom:10px;letter-spacing:-.01em}
+.steps p{font-size:14.5px;line-height:1.6;color:#aeb9ca;margin-bottom:20px}
+.steps em{display:inline-flex;align-items:center;gap:7px;margin-top:auto;font-style:normal;font-size:12.5px;font-weight:600;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);padding:6px 11px;border-radius:999px}
+.steps em::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--or)}
+
+/* ---------- Trabajos */
+.pj{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:300px 300px;gap:18px}
+.pj figure{margin:0;position:relative;border-radius:16px;overflow:hidden}
+.pj figure.w2{grid-column:span 2}
+.pj figure::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,21,39,.82) 0%,rgba(10,21,39,.2) 42%,rgba(10,21,39,0) 60%)}
+.pj figcaption{position:absolute;left:22px;right:22px;bottom:20px;z-index:1;color:#fff}
+.pj figcaption small{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--or);padding:5px 9px;border-radius:6px;margin-bottom:10px}
+.pj figcaption b{display:block;font-size:17.5px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.pj figcaption span{display:block;font-size:13px;color:#cfd6e1;margin-top:4px}
+
+/* ---------- Opiniones */
+.op{display:grid;grid-template-columns:264px 1fr 1fr 1fr;gap:20px}
+.op-sum{background:var(--navy);color:#fff;border-radius:16px;padding:32px 30px;display:flex;flex-direction:column}
+.op-sum .g{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#b9c3d4;font-weight:500}
+.op-sum .g i{width:22px;height:22px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px}
+.op-sum .big{font-size:76px;font-weight:700;letter-spacing:-.05em;line-height:1;margin:22px 0 8px}
+.op-sum .st{color:#f5b301;letter-spacing:3px;font-size:19px}
+.op-sum p{font-size:14px;color:#b9c3d4;margin:10px 0 0}
+.op-sum .more{margin-top:auto;color:#f29a6b}
+.op figure{margin:0;background:#fff;border-radius:16px;padding:30px 26px 24px;display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line)}
+.op figure .st{color:#f5b301;letter-spacing:3px;font-size:15px}
+.op q{display:block;font-size:15.5px;line-height:1.65;margin:16px 0 26px;quotes:"«" "»"}
+.op figcaption{margin-top:auto;display:flex;align-items:center;gap:12px;padding-top:20px;border-top:1px solid var(--line)}
+.op figcaption i{width:40px;height:40px;border-radius:50%;background:var(--or-l);color:var(--or-d);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;flex:none}
+.op figcaption b{display:block;font-size:14.5px;font-weight:600}
+.op figcaption span{font-size:12px;color:var(--muted);white-space:nowrap}
+
+/* ---------- Zonas */
+.zn{display:grid;grid-template-columns:1.15fr 1fr;gap:80px;align-items:center}
+.zn h4{display:flex;align-items:center;gap:8px;margin:34px 0 14px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);font-weight:600}
+.zn h4 .ic{width:16px;height:16px;color:var(--or)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);background:#fff;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:500}
+.chips.m span{background:var(--grey);border-color:var(--grey)}
+.zn .more{margin-top:30px}
+.zn-ph{position:relative;height:540px;border-radius:18px;overflow:hidden}
+.zn-card{position:absolute;left:22px;right:22px;bottom:22px;background:#fff;border-radius:14px;padding:18px 20px;display:flex;align-items:center;gap:14px}
+.zn-card .ib{width:46px;height:46px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;flex:none}
+.zn-card b{display:block;font-size:15.5px;font-weight:600}
+.zn-card span{font-size:13px;color:var(--muted)}
+
+/* ---------- Guías + FAQ */
+.gf{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:start}
+.gu{display:grid;gap:14px;margin-top:34px}
+.gu a{display:flex;align-items:center;gap:18px;background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 0 0 1px var(--line)}
+.gu .ib{width:46px;height:46px;border-radius:12px;background:var(--or-l);color:var(--or);display:grid;place-items:center;flex:none}
+.gu small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--or)}
+.gu b{display:block;font-size:16px;font-weight:600;line-height:1.35;margin:4px 0}
+.gu span{font-size:12.5px;color:var(--soft)}
+.gu .ar{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--navy);flex:none}
+.gu .ar .ic{width:16px;height:16px;stroke-width:2}
+.gf .more{margin-top:24px}
+.faq{background:#fff;border-radius:18px;padding:12px 34px;box-shadow:0 0 0 1px var(--line)}
+details{border-bottom:1px solid var(--line);padding:24px 0}
+details:last-child{border-bottom:0}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:var(--grey);color:var(--or);display:grid;place-items:center;font-size:19px;font-weight:500}
+details[open] summary::after{content:"–";background:var(--or);color:#fff}
+details p{margin-top:14px;color:var(--muted);font-size:15px;line-height:1.65;padding-right:44px}
+.faq-h{display:flex;justify-content:space-between;align-items:center;padding:20px 0 4px}
+.faq-h b{font-size:20px;font-weight:700;letter-spacing:-.02em}
+
+/* ---------- Abschluss */
+.band{margin:0 var(--pad) 104px;background:var(--or);border-radius:22px;color:#fff;padding:52px 56px;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;position:relative;overflow:hidden}
+.band::before{content:"";position:absolute;right:-120px;top:-160px;width:460px;height:460px;border-radius:50%;border:70px solid rgba(255,255,255,.06)}
+.band>*{position:relative}
+.band h2{font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.band p{font-size:16.5px;color:#fde6d9;margin-top:12px;max-width:34em;line-height:1.6}
+.band .ppl{display:flex;align-items:center;gap:14px;margin-top:24px;font-size:14px;color:#fff;font-weight:500}
+.band .ppl .av{display:flex}
+.band .ppl .av span{width:40px;height:40px;border-radius:50%;overflow:hidden;border:2px solid var(--or);margin-left:-10px}
+.band .ppl .av span:first-child{margin-left:0}
+.band .acts{display:grid;gap:12px;justify-items:stretch}
+.band .btn{justify-content:center;height:56px;font-size:16px;padding:0 30px}
+.band .mail{text-align:center;font-size:14px;color:#fde6d9;margin-top:4px}
+
+/* ---------- Footer */
+.ft{background:var(--deep);color:#9aa6b9;padding:72px var(--pad) 32px;font-size:14px;line-height:1.6;position:relative;overflow:hidden}
+.ft .sky{height:150px;opacity:.7}
+.ft>*:not(.sky){position:relative}
+.ft-g{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.1fr;gap:40px}
+.ft .logo .mk{background:var(--or)}
+.ft .logo .wm b{color:#fff}
+.ft .logo .wm b i{color:#f29a6b}
+.ft-g>div:first-child p{margin-top:20px;max-width:22em}
+.ft-g b.h{display:block;color:#fff;font-weight:600;margin-bottom:14px;font-size:14.5px}
+.ft-g a{display:block;margin-bottom:8px}
+.ft-g a.logo{display:flex;margin:0}
+.ft-c a{display:flex;align-items:center;gap:10px}
+.ft-c .ic{width:16px;height:16px;color:#f29a6b}
+.ft-bot{margin-top:56px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;font-size:12.5px;color:#7d889b}
+.logo-img{display:block;width:auto!important;height:38px!important;max-width:none!important;object-fit:contain}
+footer .logo-img{height:42px!important}
+</style>
+</head>
+<body>
+<!--VORSCHAU--><style>.vorschau{position:sticky;top:0;z-index:50;display:flex;gap:6px;align-items:center;padding:8px 16px;background:#202020;color:#bbb;font:500 12.5px system-ui,sans-serif}
+.vorschau a{color:#ddd;text-decoration:none;padding:4px 8px;border-radius:4px;white-space:nowrap}
+.vorschau>span{white-space:nowrap}
+.vorschau a:not(.on) .nm{display:none}
+.vorschau a.on{background:#fff;color:#111}
+.vorschau .sp{flex:1}
+.vorschau a:not(.on) .nm{display:none}</style><div class="vorschau"><a href="index.html">Übersicht</a><span>|</span><a href="a.html" class="">A<span class="nm"> · Hell & handwerklich</span></a><a href="b.html" class="">B<span class="nm"> · Dunkel & hochwertig</span></a><a href="c.html" class="">C<span class="nm"> · Klar & bodenständig</span></a><a href="d.html" class="">D<span class="nm"> · Bildraster</span></a><a href="e.html" class="">E<span class="nm"> · Licht & Weite</span></a><a href="f.html" class="">F<span class="nm"> · Präzise & technisch</span></a><a href="g.html" class="">G<span class="nm"> · Persönlich & nahbar</span></a><a href="h.html" class="">H<span class="nm"> · Grün & Gold (nach Grupo Arcada)</span></a><a href="i.html" class="on">I<span class="nm"> · Formular im Kopf (nach ReformasBCN)</span></a><a href="j.html" class="">J<span class="nm"> · Ruhig & redaktionell (nach GDR)</span></a><a href="k.html" class="">K<span class="nm"> · Freundlich & rund (nach Limpieza por Horas)</span></a><span class="sp"></span><span>Entwurf · Inhalte sind Beispiele</span></div><!--/VORSCHAU-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3.5h3.2l1.6 4.2-2.1 1.4a11 11 0 0 0 7.2 7.2l1.4-2.1 4.2 1.6V19a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.7a2 2 0 0 1 2-2.2z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.2-3.6A8.2 8.2 0 1 1 8 19.1z"/><path d="M9 8.6c0 3.3 3 6.3 6.3 6.3l1-1.6-2-1-.9.9a4.5 4.5 0 0 1-2.7-2.7l.9-.9-1-2z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4z"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5M9 11h6M9 15h4"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-euro" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15 8.6a3.8 3.8 0 1 0 0 6.8M8 11h5M8 13.4h5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></symbol>
+  <symbol id="i-kitchen" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M4 9.5h16M8 6.5h.01M11 6.5h.01M8 13v4"/></symbol>
+  <symbol id="i-bath" viewBox="0 0 24 24"><path d="M3.5 12h17v2.5a5 5 0 0 1-5 5h-7a5 5 0 0 1-5-5z"/><path d="M6 12V5.5A2 2 0 0 1 8 3.5a2 2 0 0 1 2 2M7 19.5 6 21M17 19.5l1 1.5"/></symbol>
+  <symbol id="i-sofa" viewBox="0 0 24 24"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3"/><path d="M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v4a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17z"/><path d="M6 18.5V20M18 18.5V20"/></symbol>
+  <symbol id="i-crane" viewBox="0 0 24 24"><path d="M7 21V4M4 21h9M7 4h13M7 4 3.5 7.5M7 8l4-4M17 4v6"/><rect x="15" y="10" width="4" height="3.5" rx=".5"/><path d="M10 21v-6h4v6"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3z"/><path d="M14.5 6.5 17 4l3 3-2.5 2.5"/><path d="M4 4l5 5M3.5 6.5l3-3"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 3.5 11.6 8 16 9.5 11.6 11 10 15.5 8.4 11 4 9.5 8.4 8z"/><path d="M17.5 13.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+  <symbol id="i-spray" viewBox="0 0 24 24"><path d="M8 9h6l1 3v8.5a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5V12z"/><path d="M9 9V6h4v3M13 6h3l1.5 1.5M19 4h.01M20.5 7h.01M19 10h.01"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h3"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a1.5 1.5 0 0 1 1.5-1.5H11V20H5.5A1.5 1.5 0 0 1 4 18.5zM20 5a1.5 1.5 0 0 0-1.5-1.5H13V20h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5a6 6 0 0 1 12 0"/><circle cx="17" cy="9.5" r="2.4"/><path d="M16 14.2a4.7 4.7 0 0 1 5 4.8"/></symbol>
+</svg>
+<div class="page">
+
+<!-- Infoleiste -->
+<div class="top">
+  <span><svg class="ic"><use href="#i-pin"/></svg>Reformas, interiorismo, obra nueva y limpieza en Barcelona y área metropolitana</span>
+  <span class="sp"></span>
+  <span><svg class="ic"><use href="#i-clock"/></svg>Lunes a viernes, 8–19 h</span>
+  <span><svg class="ic"><use href="#i-mail"/></svg>hola@sbhome.es</span>
+  <span><svg class="ic"><use href="#i-phone"/></svg>600 000 000</span>
+</div>
+
+<!-- Navegación -->
+<header class="nav">
+  <a class="logo" href="#"><img class="logo-img" src="img/logo/sbhome.png" alt="sbhome"></a>
+  <nav class="menu"><span>Servicios <svg class="ic"><use href="#i-down"/></svg></span><span>Proyectos</span><span>Zonas</span><span>Precios</span><span>Guías</span><span>Empresa</span></nav>
+  <span class="sp"></span>
+  <div class="call"><span class="rd"><svg class="ic"><use href="#i-phone"/></svg></span><div><small>Llámanos</small><b>600 000 000</b></div></div>
+  <a class="btn or" href="#presupuesto">Presupuesto gratis</a>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <svg class="sky" viewBox="0 0 1280 220" preserveAspectRatio="none" aria-hidden="true"><path class="b1" d="M0,220 L0,127 L26,127 L26,98 L29,111 L29,127 L55,127 L55,92 L147,92 L147,64 L189,64 L189,100 L256,100 L256,104 L328,104 L328,91 L422,91 L422,117 L446,103 L469,117 L469,138 L511,138 L511,140 L601,140 L601,64 L687,64 L687,119 L695,119 L695,102 L728,102 L728,119 L736,119 L736,92 L830,92 L830,49 L859,49 L859,33 L862,29 L862,49 L891,49 L891,53 L972,53 L972,133 L1012,133 L1012,88 L1088,88 L1088,35 L1127,35 L1127,7 L1130,7 L1130,35 L1169,35 L1169,38 L1212,38 L1212,9 L1214,13 L1214,38 L1257,38 L1257,158 L1265,158 L1265,144 L1326,144 L1326,158 L1334,158 L1280,220Z"/><path class="b2" d="M0,220 L0,119 L58,119 L58,183 L75,170 L92,183 L92,134 L142,134 L142,154 L150,154 L150,143 L196,143 L196,154 L204,154 L204,165 L274,165 L274,137 L312,137 L312,167 L332,167 L332,150 L335,152 L335,167 L355,167 L355,181 L372,162 L389,181 L389,115 L427,115 L427,113 L435,113 L435,103 L479,103 L479,113 L487,113 L487,123 L540,123 L540,143 L604,143 L604,181 L612,181 L612,170 L664,170 L664,181 L672,181 L672,151 L703,151 L703,189 L724,189 L724,171 L728,169 L728,189 L749,189 L749,127 L807,127 L807,138 L827,138 L827,108 L830,109 L830,138 L850,138 L850,188 L916,188 L916,184 L996,184 L996,165 L1038,165 L1038,112 L1100,112 L1100,179 L1154,179 L1154,137 L1219,137 L1219,119 L1267,119 L1267,142 L1275,142 L1275,132 L1327,132 L1327,142 L1335,142 L1280,220Z"/><g class="w"><rect x="44" y="131" width="3" height="5"/><rect x="44" y="147" width="3" height="5"/><rect x="20" y="163" width="3" height="5"/><rect x="100" y="146" width="3" height="5"/><rect x="100" y="162" width="3" height="5"/><rect x="112" y="162" width="3" height="5"/><rect x="100" y="194" width="3" height="5"/><rect x="162" y="182" width="3" height="5"/><rect x="174" y="182" width="3" height="5"/><rect x="186" y="198" width="3" height="5"/><rect x="224" y="177" width="3" height="5"/><rect x="212" y="193" width="3" height="5"/><rect x="236" y="193" width="3" height="5"/><rect x="248" y="193" width="3" height="5"/><rect x="212" y="209" width="3" height="5"/><rect x="248" y="209" width="3" height="5"/><rect x="282" y="149" width="3" height="5"/><rect x="282" y="165" width="3" height="5"/><rect x="332" y="179" width="3" height="5"/><rect x="375" y="193" width="3" height="5"/><rect x="397" y="143" width="3" height="5"/><rect x="409" y="143" width="3" height="5"/><rect x="409" y="175" width="3" height="5"/><rect x="397" y="207" width="3" height="5"/><rect x="435" y="125" width="3" height="5"/><rect x="447" y="125" width="3" height="5"/><rect x="447" y="157" width="3" height="5"/><rect x="471" y="157" width="3" height="5"/><rect x="459" y="189" width="3" height="5"/><rect x="471" y="189" width="3" height="5"/><rect x="459" y="205" width="3" height="5"/><rect x="471" y="205" width="3" height="5"/><rect x="495" y="135" width="3" height="5"/><rect x="531" y="151" width="3" height="5"/><rect x="495" y="167" width="3" height="5"/><rect x="507" y="167" width="3" height="5"/><rect x="507" y="183" width="3" height="5"/><rect x="531" y="199" width="3" height="5"/><rect x="648" y="209" width="3" height="5"/><rect x="781" y="139" width="3" height="5"/><rect x="781" y="171" width="3" height="5"/><rect x="769" y="203" width="3" height="5"/><rect x="870" y="200" width="3" height="5"/><rect x="924" y="196" width="3" height="5"/><rect x="936" y="196" width="3" height="5"/><rect x="984" y="196" width="3" height="5"/><rect x="1016" y="193" width="3" height="5"/><rect x="1046" y="124" width="3" height="5"/><rect x="1046" y="156" width="3" height="5"/><rect x="1070" y="156" width="3" height="5"/><rect x="1070" y="188" width="3" height="5"/><rect x="1070" y="204" width="3" height="5"/><rect x="1132" y="207" width="3" height="5"/><rect x="1174" y="149" width="3" height="5"/><rect x="1198" y="149" width="3" height="5"/><rect x="1162" y="165" width="3" height="5"/><rect x="1198" y="165" width="3" height="5"/><rect x="1210" y="165" width="3" height="5"/><rect x="1186" y="197" width="3" height="5"/><rect x="1239" y="163" width="3" height="5"/><rect x="1227" y="195" width="3" height="5"/><rect x="1287" y="170" width="3" height="5"/><rect x="1311" y="186" width="3" height="5"/><rect x="1323" y="202" width="3" height="5"/></g></svg>
+  <div>
+    <div class="eye">Reformas y limpieza en Barcelona</div>
+    <h1 class="h1">Reformamos tu casa y te la entregamos <em>limpia y lista para vivir</em></h1>
+    <p class="lead">Reforma integral, cocinas, baños, diseño interior, obra nueva y limpieza. Una sola persona coordina todo, con presupuesto cerrado partida por partida y fechas en el contrato.</p>
+    <ul class="checks">
+      <li><svg class="ic"><use href="#i-check"/></svg>Visita y medición gratis en 48 h</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Precio cerrado por escrito</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Un jefe de obra fijo</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Limpieza final incluida</li>
+    </ul>
+    <div class="ctas">
+      <a class="btn or" href="#"><svg class="ic"><use href="#i-phone"/></svg>Llamar al 600 000 000</a>
+      <a class="btn line" href="#"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</a>
+    </div>
+    <div class="proof">
+      <div class="av"><span><img src="img/ki/marta.jpg" alt=""></span><span><img src="img/ki/jordi.jpg" alt=""></span><span><img src="img/ki/laura.jpg" alt=""></span></div>
+      <div><span class="st">★★★★★</span> <b>4,9</b> · 86 opiniones en Google<br>Del equipo de Servibrava, 12 años en Barcelona</div>
+    </div>
+  </div>
+
+  <form class="form" id="presupuesto" onsubmit="return false">
+    <div class="t"><h2>Presupuesto gratis en 24 h</h2><p>Déjanos tus datos y te llamamos sin compromiso.</p></div>
+    <label><span>Nombre <i>*</i></span><input type="text" placeholder="Tu nombre"></label>
+    <label><span>Teléfono <i>*</i></span><input type="tel" placeholder="600 000 000"></label>
+    <label class="full"><span>Email <i>*</i></span><input type="email" placeholder="tu@email.com"></label>
+    <label class="full"><span>Tipo de servicio <i>*</i></span>
+      <select><option>Selecciona un servicio</option><option>Reforma integral</option><option>Reforma de cocina</option><option>Reforma de baño</option><option>Diseño interior</option><option>Obra nueva</option><option>Pequeñas obras</option><option>Limpieza</option></select>
+    </label>
+    <label class="full"><span>Cuéntanos tu proyecto <small>(opcional)</small></span><textarea placeholder="Metros aproximados, barrio, qué te gustaría cambiar…"></textarea></label>
+    <label class="chk"><b class="box"></b><span>He leído y acepto la <u>política de privacidad</u>. *</span></label>
+    <button type="submit">Pedir presupuesto gratis <svg class="ic"><use href="#i-arrow"/></svg></button>
+    <p class="note">¿Prefieres hablar ya? Llama al <b>600 000 000</b> o usa <b>WhatsApp</b>.</p>
+  </form>
+</section>
+
+<!-- Garantías -->
+<div class="gar">
+  <div><span class="ib"><svg class="ic"><use href="#i-clip"/></svg></span><p><b>Presupuesto gratis</b><span>Visita y medición en tu casa, sin compromiso</span></p></div>
+  <div><span class="ib"><svg class="ic"><use href="#i-euro"/></svg></span><p><b>Precio cerrado</b><span>Cada partida con su precio e IVA, por escrito</span></p></div>
+  <div><span class="ib"><svg class="ic"><use href="#i-user"/></svg></span><p><b>Un solo contacto</b><span>Coordina diseño, obra y limpieza</span></p></div>
+  <div><span class="ib"><svg class="ic"><use href="#i-shield"/></svg></span><p><b>Garantía por escrito</b><span>Y la casa entregada limpia</span></p></div>
+</div>
+
+<!-- Servicios -->
+<section class="sec" id="servicios">
+  <div class="head">
+    <div><div class="eye">Servicios</div><h2 class="h2">Todo lo que necesita tu casa, <em>con una sola empresa</em></h2></div>
+    <p class="lead">Contrata un servicio suelto o el proyecto completo. De los planos a la última limpieza hablas siempre con la misma persona.</p>
+  </div>
+  <div class="sv">
+    <article><span class="ib"><svg class="ic"><use href="#i-home"/></svg></span><small>Reformas</small><h3>Reforma integral de pisos</h3><p>Nueva distribución, instalaciones y acabados. También fincas antiguas del Eixample.</p><a class="more" href="#">Ver servicio <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+    <article><span class="ib"><svg class="ic"><use href="#i-kitchen"/></svg></span><small>Reformas</small><h3>Reformas de cocinas</h3><p>Muebles a medida, encimeras, electrodomésticos e instalaciones nuevas.</p><a class="more" href="#">Ver servicio <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+    <article><span class="ib"><svg class="ic"><use href="#i-bath"/></svg></span><small>Reformas</small><h3>Reformas de baños</h3><p>Duchas a ras de suelo, mamparas, muebles suspendidos y alicatado.</p><a class="more" href="#">Ver servicio <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+    <article><span class="ib"><svg class="ic"><use href="#i-sofa"/></svg></span><small>Diseño interior</small><h3>Interiorismo y planos</h3><p>Distribución, materiales y acabados, mobiliario a medida. Antes de empezar la obra.</p><a class="more" href="#">Ver servicio <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+    <article><span class="ib"><svg class="ic"><use href="#i-crane"/></svg></span><small>Obra nueva</small><h3>Casas y ampliaciones</h3><p>Viviendas unifamiliares y ampliaciones, con proyecto y licencias.</p><a class="more" href="#">Ver servicio <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+    <article><span class="ib"><svg class="ic"><use href="#i-tools"/></svg></span><small>Reformas</small><h3>Pequeñas obras</h3><p>Tabiques, puertas, pintura, reparaciones y mejoras puntuales en el piso.</p><a class="more" href="#">Ver servicio <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+    <article><span class="ib"><svg class="ic"><use href="#i-spark"/></svg></span><small>Limpieza</small><h3>Limpieza fin de obra</h3><p>Quitamos polvo y restos de obra y dejamos el piso listo para entrar a vivir.</p><a class="more" href="#">Ver servicio <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+    <article><span class="ib"><svg class="ic"><use href="#i-spray"/></svg></span><small>Limpieza</small><h3>Hogares, oficinas y comunidades</h3><p>Limpiezas periódicas o a fondo, con el equipo de Servibrava.</p><a class="more" href="#">Ver servicio <svg class="ic"><use href="#i-arrow"/></svg></a></article>
+  </div>
+</section>
+
+<!-- Por qué sbhome -->
+<section class="sec grey" id="empresa">
+  <div class="why">
+    <div>
+      <div class="eye">Por qué sbhome</div>
+      <h2 class="h2">Una reforma sin sorpresas, <em>de la visita a la limpieza</em></h2>
+      <p class="lead">Durante doce años, como Servibrava, hemos limpiado casas, oficinas y obras en Barcelona. Hemos visto muchas reformas desde dentro y sabemos qué falla. Con sbhome hacemos la obra como nos hubiera gustado encontrarla.</p>
+      <div class="stats">
+        <div><b>12<em>+</em></b><span>años en Barcelona</span></div>
+        <div><b>1.500<em>+</em></b><span>trabajos realizados</span></div>
+        <div><b>4,9<em>★</em></b><span>86 opiniones en Google</span></div>
+      </div>
+      <div class="team">
+        <div><span class="ph"><img src="img/ki/marta.jpg" alt=""></span><p><b>Marta Puig</b><span>Interiorista</span></p></div>
+        <div><span class="ph"><img src="img/ki/jordi.jpg" alt=""></span><p><b>Jordi Ferrer</b><span>Jefe de obra</span></p></div>
+        <div><span class="ph"><img src="img/ki/laura.jpg" alt=""></span><p><b>Laura Sánchez</b><span>Limpieza</span></p></div>
+      </div>
+      <a class="btn navy" href="#proceso">Así trabajamos <svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="feat">
+      <div><span class="ib"><svg class="ic"><use href="#i-user"/></svg></span><p><b>Un solo contacto</b>Una persona coordina diseño, obra y limpieza. No tienes que poner de acuerdo a cuatro empresas.</p></div>
+      <div><span class="ib"><svg class="ic"><use href="#i-euro"/></svg></span><p><b>Presupuesto cerrado</b>Cada partida con su precio e IVA. Si algo cambia, lo firmas antes de hacerlo.</p></div>
+      <div><span class="ib"><svg class="ic"><use href="#i-cal"/></svg></span><p><b>Fechas en el contrato</b>Fecha de inicio y de fin por escrito, y un jefe de obra fijo de principio a fin.</p></div>
+      <div><span class="ib"><svg class="ic"><use href="#i-cam"/></svg></span><p><b>Fotos cada viernes</b>Te mandamos por WhatsApp cómo avanza la obra, aunque no puedas pasar a verla.</p></div>
+      <div><span class="ib"><svg class="ic"><use href="#i-spark"/></svg></span><p><b>Entregamos la casa limpia</b>Nuestro propio equipo de limpieza deja el piso listo para vivir el día de la entrega.</p></div>
+      <div><span class="ib"><svg class="ic"><use href="#i-shield"/></svg></span><p><b>Garantía por escrito</b>Al terminar te damos por escrito la garantía del trabajo y de los materiales instalados.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Proceso -->
+<section class="sec proc" id="proceso">
+  <div class="head">
+    <div><div class="eye">Cómo trabajamos</div><h2 class="h2">Así es una obra con nosotros, paso a paso</h2></div>
+    <p class="lead">Un proceso claro y por escrito, para que sepas en todo momento en qué punto está tu casa y qué viene después.</p>
+  </div>
+  <div class="steps">
+    <div><span class="n">01</span><b>Nos cuentas tu idea</b><p>Por teléfono, WhatsApp o el formulario. Si quieres, mándanos fotos o planos.</p><em>Respuesta en el día</em></div>
+    <div><span class="n">02</span><b>Visita y medición</b><p>Vamos a tu casa, vemos qué quieres hacer y tomamos medidas.</p><em>Gratis · en 48 h</em></div>
+    <div><span class="n">03</span><b>Presupuesto por escrito</b><p>Partida por partida, con materiales, plazos e IVA.</p><em>En 5 días laborables</em></div>
+    <div><span class="n">04</span><b>Obra con fechas</b><p>Inicio y fin en el contrato. Cada viernes, fotos por WhatsApp.</p><em>Un jefe de obra fijo</em></div>
+    <div><span class="n">05</span><b>Limpieza y entrega</b><p>Retiramos escombros, limpiamos a fondo y repasamos contigo cada detalle.</p><em>Garantía por escrito</em></div>
+  </div>
+</section>
+
+<!-- Trabajos realizados -->
+<section class="sec" id="proyectos">
+  <div class="head">
+    <div><div class="eye">Trabajos realizados</div><h2 class="h2">Casas reales, <em>hechas por nuestro equipo</em></h2></div>
+    <a class="more" href="#">Ver todos los proyectos <svg class="ic"><use href="#i-arrow"/></svg></a>
+  </div>
+  <div class="pj">
+    <figure class="w2"><img src="img/ki/proj-eixample.jpg" alt=""><figcaption><small>Reforma integral</small><b>Piso de 1910 en el Eixample</b><span>112 m² · 16 semanas</span></figcaption></figure>
+    <figure><img src="img/ki/proj-bano.jpg" alt=""><figcaption><small>Baño</small><b>Ducha a ras de suelo en Gràcia</b><span>6 m² · 3 semanas</span></figcaption></figure>
+    <figure><img src="img/ki/kueche.jpg" alt=""><figcaption><small>Cocina</small><b>Cocina abierta en Sant Gervasi</b><span>14 m² · 5 semanas</span></figcaption></figure>
+    <figure><img src="img/ki/proj-hidraulico.jpg" alt=""><figcaption><small>Diseño interior</small><b>Suelo hidráulico en Sant Antoni</b><span>68 m² · 7 semanas</span></figcaption></figure>
+    <figure class="w2"><img src="img/ki/obra-nueva.jpg" alt=""><figcaption><small>Obra nueva</small><b>Casa unifamiliar en Sant Cugat</b><span>210 m² · 11 meses</span></figcaption></figure>
+    <figure><img src="img/ki/bad.jpg" alt=""><figcaption><small>Baño</small><b>Baño principal en Sarrià</b><span>8 m² · 4 semanas</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- Opiniones -->
+<section class="sec grey" id="opiniones">
+  <div class="head">
+    <div><div class="eye">Opiniones</div><h2 class="h2">Lo que dicen quienes <em>ya viven en su casa nueva</em></h2></div>
+  </div>
+  <div class="op">
+    <div class="op-sum">
+      <span class="g"><i>G</i>Opiniones en Google</span>
+      <div class="big">4,9</div>
+      <div class="st">★★★★★</div>
+      <p>Media de 86 opiniones verificadas de clientes en Barcelona.</p>
+      <a class="more" href="#">Leer todas <svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+    <figure><div class="st">★★★★★</div><q>Nos reformaron el baño en tres semanas, como ponía el presupuesto. Y al acabar lo dejaron más limpio que antes de empezar.</q><figcaption><i>NG</i><p><b>Núria G.</b><span>Reforma de baño · Gràcia</span></p></figcaption></figure>
+    <figure><div class="st">★★★★★</div><q>Lo que más valoro es tener una sola persona para todo. Jordi nos mandaba fotos de la obra cada viernes y siempre sabíamos en qué punto estábamos.</q><figcaption><i>CM</i><p><b>Carlos M.</b><span>Reforma integral · Eixample</span></p></figcaption></figure>
+    <figure><div class="st">★★★★★</div><q>Pedimos tres presupuestos y el suyo era el único con cada partida explicada. Al final pagamos lo que ponía, ni un euro más.</q><figcaption><i>AP</i><p><b>Anna y Pau</b><span>Cocina · Sant Cugat</span></p></figcaption></figure>
+  </div>
+</section>
+
+<!-- Zonas -->
+<section class="sec" id="zonas">
+  <div class="zn">
+    <div>
+      <div class="eye">Zonas</div>
+      <h2 class="h2">En toda Barcelona y <em>su área metropolitana</em></h2>
+      <p class="lead">Tenemos equipos de obra y de limpieza repartidos por la ciudad. Si tu barrio o municipio no aparece, pregúntanos.</p>
+      <h4><svg class="ic"><use href="#i-pin"/></svg>Barrios de Barcelona</h4>
+      <div class="chips"><span>Eixample</span><span>Gràcia</span><span>Sant Gervasi</span><span>Sarrià</span><span>Les Corts</span><span>Sants</span><span>Poblenou</span><span>Sant Antoni</span><span>Poble-sec</span><span>Horta</span><span>Sant Andreu</span><span>Ciutat Vella</span></div>
+      <h4><svg class="ic"><use href="#i-pin"/></svg>Alrededores</h4>
+      <div class="chips m"><span>L'Hospitalet</span><span>Badalona</span><span>Sant Cugat</span><span>Esplugues</span><span>Cornellà</span><span>Sant Just Desvern</span><span>El Prat</span><span>Castelldefels</span></div>
+      <a class="more" href="#">Ver todas las zonas <svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="zn-ph"><img src="img/ki/zona.jpg" alt="">
+      <div class="zn-card"><span class="ib"><svg class="ic"><use href="#i-pin"/></svg></span><p><b>Visita gratis en 48 h</b><span>En Barcelona ciudad y municipios cercanos</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Guías + FAQ -->
+<section class="sec grey" id="guias">
+  <div class="gf">
+    <div>
+      <div class="eye">Guías</div>
+      <h2 class="h2">Lo que conviene saber <em>antes de reformar</em></h2>
+      <p class="lead">Guías con fuentes y fecha de revisión, escritas por nuestro equipo.</p>
+      <div class="gu">
+        <a href="#"><span class="ib"><svg class="ic"><use href="#i-bath"/></svg></span><p><small>Reformas</small><b>¿Cuánto cuesta reformar un baño completo en Barcelona?</b><span>Lectura de 6 min</span></p><span class="ar"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+        <a href="#"><span class="ib"><svg class="ic"><use href="#i-team"/></svg></span><p><small>Comunidad</small><b>¿Necesito permiso de la comunidad para reformar mi piso?</b><span>Lectura de 4 min</span></p><span class="ar"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+        <a href="#"><span class="ib"><svg class="ic"><use href="#i-spray"/></svg></span><p><small>Limpieza</small><b>¿Cuánto cuesta una limpieza de fin de alquiler en Barcelona?</b><span>Lectura de 5 min</span></p><span class="ar"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
+      </div>
+      <a class="more" href="#">Ver todas las guías <svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="faq">
+      <div class="faq-h"><b>Preguntas frecuentes</b></div>
+      <details open><summary>¿Necesito permiso de la comunidad para reformar mi piso?</summary><p>No, si la obra queda dentro del piso, no perjudica a los vecinos y no cambia el aspecto exterior: en Cataluña basta con avisar antes a la presidencia o a la administración. Si afecta a elementos comunes, decide la junta.</p></details>
+      <details><summary>¿Cuánto hay que pagar por adelantado?</summary><p>No hay una ley que fije un máximo. La OCU recomienda no adelantar más del 30 al 40 % y pagar el resto por fases. En Cataluña, si el anticipo supera el 25 % y 100 €, la empresa debe garantizar su devolución.</p></details>
+      <details><summary>¿Cuánto se tarda en reformar un baño?</summary><p>Un baño de 4 a 7 m² suele llevar entre una y tres semanas. En Barcelona, si no cambias distribución, estructura ni fachada, se puede empezar al día siguiente de comunicar la obra.</p></details>
+      <details><summary>¿Qué garantía tiene una reforma?</summary><p>En Cataluña, el trabajo de reforma tiene una garantía mínima de seis meses desde el final de la obra; los productos instalados pueden tener tres años.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Contacto -->
+<section class="sec" id="contacto" style="padding-bottom:0">
+  <div class="band" style="margin:0 0 104px">
+    <div>
+      <h2>¿Hablamos de tu casa?</h2>
+      <p>Cuéntanos qué quieres hacer. Te llamamos en el mismo día laborable para concertar la visita, sin compromiso.</p>
+      <div class="ppl"><div class="av"><span><img src="img/ki/marta.jpg" alt=""></span><span><img src="img/ki/jordi.jpg" alt=""></span><span><img src="img/ki/laura.jpg" alt=""></span></div>Marta, Jordi y Laura te atienden de lunes a viernes, de 8 a 19 h</div>
+    </div>
+    <div class="acts">
+      <a class="btn navy" href="#"><svg class="ic"><use href="#i-phone"/></svg>Llamar al 600 000 000</a>
+      <a class="btn white" href="#"><svg class="ic"><use href="#i-wa"/></svg>Escribir por WhatsApp</a>
+      <span class="mail">o escríbenos a <b>hola@sbhome.es</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="ft">
+  <svg class="sky" viewBox="0 0 1280 220" preserveAspectRatio="none" aria-hidden="true"><path class="b1" d="M0,220 L0,127 L26,127 L26,98 L29,111 L29,127 L55,127 L55,92 L147,92 L147,64 L189,64 L189,100 L256,100 L256,104 L328,104 L328,91 L422,91 L422,117 L446,103 L469,117 L469,138 L511,138 L511,140 L601,140 L601,64 L687,64 L687,119 L695,119 L695,102 L728,102 L728,119 L736,119 L736,92 L830,92 L830,49 L859,49 L859,33 L862,29 L862,49 L891,49 L891,53 L972,53 L972,133 L1012,133 L1012,88 L1088,88 L1088,35 L1127,35 L1127,7 L1130,7 L1130,35 L1169,35 L1169,38 L1212,38 L1212,9 L1214,13 L1214,38 L1257,38 L1257,158 L1265,158 L1265,144 L1326,144 L1326,158 L1334,158 L1280,220Z"/><path class="b2" d="M0,220 L0,119 L58,119 L58,183 L75,170 L92,183 L92,134 L142,134 L142,154 L150,154 L150,143 L196,143 L196,154 L204,154 L204,165 L274,165 L274,137 L312,137 L312,167 L332,167 L332,150 L335,152 L335,167 L355,167 L355,181 L372,162 L389,181 L389,115 L427,115 L427,113 L435,113 L435,103 L479,103 L479,113 L487,113 L487,123 L540,123 L540,143 L604,143 L604,181 L612,181 L612,170 L664,170 L664,181 L672,181 L672,151 L703,151 L703,189 L724,189 L724,171 L728,169 L728,189 L749,189 L749,127 L807,127 L807,138 L827,138 L827,108 L830,109 L830,138 L850,138 L850,188 L916,188 L916,184 L996,184 L996,165 L1038,165 L1038,112 L1100,112 L1100,179 L1154,179 L1154,137 L1219,137 L1219,119 L1267,119 L1267,142 L1275,142 L1275,132 L1327,132 L1327,142 L1335,142 L1280,220Z"/><g class="w"><rect x="44" y="131" width="3" height="5"/><rect x="44" y="147" width="3" height="5"/><rect x="20" y="163" width="3" height="5"/><rect x="100" y="146" width="3" height="5"/><rect x="100" y="162" width="3" height="5"/><rect x="112" y="162" width="3" height="5"/><rect x="100" y="194" width="3" height="5"/><rect x="162" y="182" width="3" height="5"/><rect x="174" y="182" width="3" height="5"/><rect x="186" y="198" width="3" height="5"/><rect x="224" y="177" width="3" height="5"/><rect x="212" y="193" width="3" height="5"/><rect x="236" y="193" width="3" height="5"/><rect x="248" y="193" width="3" height="5"/><rect x="212" y="209" width="3" height="5"/><rect x="248" y="209" width="3" height="5"/><rect x="282" y="149" width="3" height="5"/><rect x="282" y="165" width="3" height="5"/><rect x="332" y="179" width="3" height="5"/><rect x="375" y="193" width="3" height="5"/><rect x="397" y="143" width="3" height="5"/><rect x="409" y="143" width="3" height="5"/><rect x="409" y="175" width="3" height="5"/><rect x="397" y="207" width="3" height="5"/><rect x="435" y="125" width="3" height="5"/><rect x="447" y="125" width="3" height="5"/><rect x="447" y="157" width="3" height="5"/><rect x="471" y="157" width="3" height="5"/><rect x="459" y="189" width="3" height="5"/><rect x="471" y="189" width="3" height="5"/><rect x="459" y="205" width="3" height="5"/><rect x="471" y="205" width="3" height="5"/><rect x="495" y="135" width="3" height="5"/><rect x="531" y="151" width="3" height="5"/><rect x="495" y="167" width="3" height="5"/><rect x="507" y="167" width="3" height="5"/><rect x="507" y="183" width="3" height="5"/><rect x="531" y="199" width="3" height="5"/><rect x="648" y="209" width="3" height="5"/><rect x="781" y="139" width="3" height="5"/><rect x="781" y="171" width="3" height="5"/><rect x="769" y="203" width="3" height="5"/><rect x="870" y="200" width="3" height="5"/><rect x="924" y="196" width="3" height="5"/><rect x="936" y="196" width="3" height="5"/><rect x="984" y="196" width="3" height="5"/><rect x="1016" y="193" width="3" height="5"/><rect x="1046" y="124" width="3" height="5"/><rect x="1046" y="156" width="3" height="5"/><rect x="1070" y="156" width="3" height="5"/><rect x="1070" y="188" width="3" height="5"/><rect x="1070" y="204" width="3" height="5"/><rect x="1132" y="207" width="3" height="5"/><rect x="1174" y="149" width="3" height="5"/><rect x="1198" y="149" width="3" height="5"/><rect x="1162" y="165" width="3" height="5"/><rect x="1198" y="165" width="3" height="5"/><rect x="1210" y="165" width="3" height="5"/><rect x="1186" y="197" width="3" height="5"/><rect x="1239" y="163" width="3" height="5"/><rect x="1227" y="195" width="3" height="5"/><rect x="1287" y="170" width="3" height="5"/><rect x="1311" y="186" width="3" height="5"/><rect x="1323" y="202" width="3" height="5"/></g></svg>
+  <div class="ft-g">
+    <div>
+      <a class="logo" href="#"><img class="logo-img" src="img/logo/sbhome-hell.png" alt="sbhome"></a>
+      <p>Reformas, diseño interior, obra nueva y limpieza en Barcelona. Del equipo de Servibrava.</p>
+    </div>
+    <div><b class="h">Servicios</b><a href="#">Reforma integral</a><a href="#">Cocinas y baños</a><a href="#">Diseño interior</a><a href="#">Obra nueva</a><a href="#">Limpieza</a></div>
+    <div><b class="h">Empresa</b><a href="#">Quiénes somos</a><a href="#">Proyectos</a><a href="#">Precios</a><a href="#">Guías</a><a href="#">Opiniones</a></div>
+    <div><b class="h">Zonas</b><a href="#">Barcelona</a><a href="#">L'Hospitalet</a><a href="#">Sant Cugat</a><a href="#">Badalona</a><a href="#">Todas las zonas</a></div>
+    <div class="ft-c"><b class="h">Contacto</b><a href="#"><svg class="ic"><use href="#i-phone"/></svg>600 000 000</a><a href="#"><svg class="ic"><use href="#i-wa"/></svg>WhatsApp</a><a href="#"><svg class="ic"><use href="#i-mail"/></svg>hola@sbhome.es</a><a href="#"><svg class="ic"><use href="#i-clock"/></svg>Lun–Vie, 8–19 h</a></div>
+  </div>
+  <div class="ft-bot"><span>© 2027 sbhome · NIF B00000000 · Registro REA 00000</span><span>Aviso legal · Privacidad · Cookies</span></div>
+</footer>
+
+</div>
+</body>
+</html>
